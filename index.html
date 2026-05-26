@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>Date Invite 💕</title>
+<title>For You 💕</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +42,8 @@ body{
 
 .card img{
   width:120px;
+  height:120px;
+  object-fit:cover;
   border-radius:25px;
   margin-bottom:20px;
 }
@@ -132,6 +134,39 @@ input{
   font-size:20px;
 }
 
+.final-photo{
+  width:140px !important;
+  height:140px !important;
+  border-radius:50% !important;
+  object-fit:cover;
+}
+
+.spotify-btn{
+  display:inline-block;
+  margin-top:20px;
+  background:#1DB954;
+  color:white;
+  padding:12px 20px;
+  border-radius:20px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.maps-btn{
+  display:inline-block;
+  margin-top:15px;
+  background:#ff9fc0;
+  color:white;
+  padding:12px 18px;
+  border-radius:20px;
+  text-decoration:none;
+}
+
+#countdown{
+  margin-top:20px;
+  color:#8f2f55;
+}
+
 @keyframes float{
   from{
     transform:translateY(100vh);
@@ -152,9 +187,12 @@ input{
 
 <div class="card" id="app">
 
-  <img src="https://media.tenor.com/6us5s4M0wSAAAAAM/cat-cute.gif">
+  <!-- GANTI FOTO INI -->
+  <img src="https://i.pinimg.com/736x/6e/11/61/6e1161e0b3e6c1f8f17fca9b4efb6d9d.jpg">
 
-  <h1>Will you go on a date with me? 🌸</h1>
+  <h1>
+    Will you go on a date with me, Alya? 🌸
+  </h1>
 
   <button class="main-btn" id="yesBtn">
     YES 💕
@@ -322,12 +360,10 @@ function endingPage(food){
 
   app.innerHTML = `
 
+    <!-- GANTI FOTO INI -->
     <img 
-      src="https://media.tenor.com/sSsxBpp6J4EAAAAM/shrek-smirk.gif"
-      style="
-        width:120px;
-        border-radius:50%;
-      "
+      src="https://i.pinimg.com/736x/89/5d/e8/895de8f95b0d2d49f79c0e03f3b54f16.jpg"
+      class="final-photo"
     >
 
     <h1 style="font-size:40px;">
@@ -343,11 +379,34 @@ function endingPage(food){
       I'm coming to get you 🚗
     </p>
 
+    <h2 id="countdown"></h2>
+
     <p style="margin-top:25px;">
       📅 ${date}
       <br><br>
       🍽️ ${food}
+      <br><br>
+      📍 Starbucks Reserve
     </p>
+
+    <a 
+      href="https://maps.google.com/?q=Starbucks+Reserve"
+      target="_blank"
+      class="maps-btn"
+    >
+      open maps 🗺️
+    </a>
+
+    <br>
+
+    <!-- GANTI LINK SPOTIFY -->
+    <a 
+      href="https://open.spotify.com/"
+      target="_blank"
+      class="spotify-btn"
+    >
+      our date playlist 🎵
+    </a>
 
     <p style="
       margin-top:30px;
@@ -361,6 +420,29 @@ function endingPage(food){
 
   `;
 
+  // countdown
+  const targetDate = new Date(date);
+
+  setInterval(() => {
+
+    const now = new Date();
+
+    const diff = targetDate - now;
+
+    const days = Math.floor(
+      diff / (1000 * 60 * 60 * 24)
+    );
+
+    const countdown =
+      document.getElementById("countdown");
+
+    if(countdown){
+      countdown.innerHTML =
+      `⏳ ${days} days left`;
+    }
+
+  }, 1000);
+
 }
 
 
@@ -373,7 +455,8 @@ function createHeart(){
 
   heart.innerHTML = "💖";
 
-  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.left =
+    Math.random() * 100 + "vw";
 
   heart.style.animationDuration =
     (Math.random() * 3 + 3) + "s";
